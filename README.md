@@ -1,25 +1,26 @@
-# squares trainer
+# Squares Trainer
 
-a python script to practise squaring 2 digit numbers in your head, for quant interview speed maths.
+A Python script to practise squaring two-digit numbers in your head, built for quant interview speed maths.
 
-quant interviewers often ask you to square 2 digit numbers on the spot and there's a target of about 6 seconds per question. doing it in your head from scratch is slow, but there are a few patterns you can use as shortcuts depending on the number. this script drills you on those patterns.
+Quant interviewers often ask you to square a two-digit number on the spot, with a target of about six seconds. Doing it from scratch is slow, but there are a few shortcuts depending on the number. This script drills you on those shortcuts and tells you which one is slowing you down.
 
-## the shortcuts the script uses
+## The four shortcuts
 
-1. **ends in 5** (like 75): work out `n times (n+1)` for the first digit and stick `25` on the end. so 75 squared: 7 times 8 is 56, then 25 on the end, gives 5625.
+1. **Ends in 5** (like 75): work out the first digit times the next number up, then write 25 on the end. So 75 squared: 7 times 8 is 56, then 25, giving 5625.
+2. **Near 100** (like 96): the left half is the number plus its distance from 100, the right half is that distance squared. 96 is 4 below 100, so left is 96 minus 4 = 92, right is 4 squared = 16, giving 9216.
+3. **Near 50** (like 47): use 2500 plus 100 times the distance from 50, plus the distance squared. 47 is 3 below 50, so 2500 minus 300 plus 9 = 2209.
+4. **Nearest 10** (like 68): round to the nearest 10 and expand. 70 squared is 4900, minus 2 times 70 times 2 = 280, plus 2 squared = 4, giving 4624.
 
-2. **near 100** (like 96): the left half is the number plus its distance from 100. the right half is that distance squared. 96 is 4 away from 100, so left is 96 minus 4 = 92, right is 4 squared = 16, gives 9216.
+## How the code works
 
-3. **near 50** (like 47): use the formula `2500 + 100 times d + d squared` where d is the distance from 50. 47 is 3 below 50, so 2500 minus 300 plus 9 = 2209.
+The script picks a random number, starts a timer, waits for your answer, and checks it. It records the time taken and which shortcut fits that number. At the end it prints your accuracy and average time, broken down by shortcut, so you can see which method to drill.
 
-4. **nearest 10** (like 68): expand `(a + b) squared = a squared + 2ab + b squared` where a is the nearest 10. for 68: 70 squared is 4900, minus 2 times 70 times 2 = 280, plus 2 squared = 4, gives 4624.
-
-## run
+## Run it
 
 ```
 python squares_trainer.py
 ```
 
-it asks you how many questions and your target time. afterwards it tells you your accuracy and your average time, and breaks it down by which of the 4 shortcuts each question used so you can see which one is slowest for you.
+It asks how many questions you want and your target time per question.
 
-if you don't want the command line version, there's also a web version at [birkaran.com/projects/squares-trainer](https://birkaran.com/projects/squares-trainer).
+There is also a web version at [birkaran.com/projects/squares-trainer](https://birkaran.com/projects/squares-trainer).
